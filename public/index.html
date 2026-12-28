@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekapan Monitoring dan Penataan Bangunan - Potensi PBG</title>
+<style>
+:root{--navy:#15345b;--blue:#1f5f9f;--pale:#eef4fb;--line:#d7e0eb;--ink:#1d2939;--muted:#667085;--green:#16845b;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:14px "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b4d,#1e568d);color:#fff;padding:22px 28px;box-shadow:0 3px 12px #102b4d22}
+.header-inner{max-width:1500px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{font-size:22px;margin:0 0 6px;letter-spacing:.2px}header p{margin:0;color:#dce9f7;font-size:14px}
+.brand{font-size:12px;text-align:right;color:#dce9f7;line-height:1.5}
+main{max-width:1500px;margin:22px auto;padding:0 22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:white;border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:0 2px 7px #102b4d08}
+.card span{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.card strong{font-size:24px;color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:18px;overflow:hidden}
+.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h2{font-size:16px;margin:0;color:var(--navy)}
+.form-grid{padding:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.field label{display:block;font-weight:600;font-size:12px;margin-bottom:6px;color:#344054}
+.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:6px;padding:9px 10px;font:inherit;background:#fff;color:var(--ink)}
+.field textarea{min-height:38px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #b9d7f5;border-color:var(--blue)}
+.wide{grid-column:span 2}.actions{padding:0 18px 18px;display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:6px;padding:9px 13px;font-weight:600;cursor:pointer;font:600 13px "Segoe UI",Arial}
+.primary{background:var(--blue);color:#fff}.secondary{background:#e9eff6;color:var(--navy)}.success{background:#e4f4ed;color:#126b4a}.danger{background:#fff0f0;color:#a33333}
+.toolbar{padding:13px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toolbar input{max-width:360px;width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}
+.table-wrap{overflow:auto;border:1px solid #000;border-radius:0!important;padding:0;background:#fff}
+table{border-collapse:collapse;border:1px solid #000;border-radius:0!important;width:100%;min-width:1120px;table-layout:fixed}
+th,td{border:0.75px solid #000;padding:10px 9px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+thead th{background:#dce6f5;color:#172b4d;font-weight:700}
+thead tr:first-child th{padding:12px 8px}
+td.left{text-align:left}td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.actions-cell{white-space:nowrap}
+.small-btn{padding:6px 8px;font-size:12px;margin:1px}
+.empty{text-align:center;padding:28px;color:var(--muted)}
+.note{padding:12px 18px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.status{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf4ff;color:#23568b;font-size:11px;font-weight:700}
+footer{text-align:center;color:#7b8794;font-size:11px;padding:12px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr}main{padding:0 10px}.form-grid{grid-template-columns:1fr}.wide{grid-column:span 1}.header-inner{align-items:flex-start;flex-direction:column}.brand{text-align:left}}
+@media print{.table-wrap,table{border-radius:0!important}body{background:white}header{background:white;color:#111;box-shadow:none;padding:8px 0}header p,.brand{color:#333}main{max-width:none;margin:0;padding:0}.cards,.entry-panel,.toolbar,.actions-cell,footer{display:none!important}.panel{border:0}.panel-head{padding:8px 0}.table-wrap{overflow:visible;border:1px solid #000;border-radius:0!important;padding:0}table{min-width:0;width:100%;font-size:9px;border:1px solid #000;border-radius:0!important;table-layout:fixed}th,td{padding:5px;border:0.75px solid #000}.note{display:none!important}}
+
+table, .table-wrap { border-radius: 0 !important; }
+thead th { border-color: #000; }
+tbody td { border-color: #000; }
+
+@media print {
+  #countLabel { display: none !important; }
+}
+@media print {
+  .table-wrap {
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+  .table-wrap table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    border: 0.8px solid #000 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+  }
+  .table-wrap th,
+  .table-wrap td {
+    border: 0.6px solid #000 !important;
+    border-radius: 0 !important;
+    padding: 5px 4px !important;
+    vertical-align: middle !important;
+    background-clip: padding-box !important;
+    box-sizing: border-box !important;
+  }
+  .table-wrap thead th {
+    border-top: 0.8px solid #000 !important;
+    font-weight: 700 !important;
+  }
+  .table-wrap tr th:first-child,
+  .table-wrap tr td:first-child {
+    border-left: 0.8px solid #000 !important;
+  }
+  .table-wrap tr th:last-child,
+  .table-wrap tr td:last-child {
+    border-right: 0.8px solid #000 !important;
+  }
+  .table-wrap tbody tr:last-child td {
+    border-bottom: 0.8px solid #000 !important;
+  }
+  .table-wrap thead,
+  .table-wrap tbody tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+.pbg-summary{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin:12px 0 4px;padding:11px 14px;border:1px solid #000;border-radius:0;background:#fff}
+.pbg-summary-label{font-weight:700;color:#172b4d;font-size:13px}
+.pbg-summary-value{min-width:150px;text-align:right;font-size:16px;font-weight:700;color:#111;font-variant-numeric:tabular-nums}
+@media print{.pbg-summary{display:flex!important;margin:8px 0 0;padding:7px 10px;border:0.8px solid #000;break-inside:avoid;page-break-inside:avoid}.pbg-summary-label{font-size:9px}.pbg-summary-value{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<div><h1>REKAPAN MONITORING DAN PENATAAN BANGUNAN</h1><p>Potensi Persetujuan Bangunan Gedung (PBG)</p></div>
+<div class="brand">UPTD WILAYAH II<br>DINAS TATA RUANG DAN BANGUNAN<br>KABUPATEN TANGERANG</div>
+</div></header>
+<main>
+<section class="cards">
+<div class="card"><span>Total Perusahaan</span><strong id="total">0</strong></div>
+<div class="card"><span>Total Hasil Ukur Lapangan</span><strong id="ukur">0,00 m²</strong></div>
+<div class="card"><span>Total Sesuai IMB/PBG</span><strong id="imb">0,00 m²</strong></div>
+<div class="card"><span>Total Potensi PBG</span><strong id="potensi">0,00 m²</strong></div>
+</section>
+<section class="panel entry-panel">
+<div class="panel-head"><h2 id="formTitle">Input Data Monitoring</h2><span class="status">FORM DATA</span></div>
+<form id="dataForm">
+<div class="form-grid">
+<input type="hidden" id="editId">
+<div class="field"><label for="nama">Nama Perusahaan *</label><input id="nama" required placeholder="Nama perusahaan / gedung"></div>
+<div class="field"><label for="tanggal">Tanggal</label><input id="tanggal" type="date"></div>
+<div class="field"><label for="lokasi">Lokasi</label><input id="lokasi" placeholder="Alamat / lokasi bangunan"></div>
+<div class="field"><label for="hasil">Hasil Monitoring</label><input id="hasil" type="text" placeholder="Ketik hasil monitoring secara manual"></div>
+<div class="field wide"><label for="keterangan">Keterangan</label><textarea id="keterangan" placeholder="Catatan hasil monitoring"></textarea></div>
+<div class="field"><label for="ukurInput">Hasil Ukur Lapangan (m²)</label><input id="ukurInput" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="imbInput">Sesuai IMB/PBG (m²)</label><input id="imbInput" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="potensiInput">Potensi PBG (m²)</label><input id="potensiInput" readonly value="0,00" title="Otomatis: Hasil Ukur Lapangan dikurangi Sesuai IMB/PBG"></div>
+</div>
+<div class="actions"><button class="primary" type="submit" id="saveBtn">Simpan Data</button><button class="secondary" type="button" id="resetBtn">Bersihkan Form</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="panel-head"><h2>Data Rekapan Monitoring</h2><span class="status" id="countLabel">0 DATA</span></div>
+<div class="toolbar"><input id="search" placeholder="Cari perusahaan, lokasi, hasil monitoring..."><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="success" id="csvBtn">Ekspor CSV</button><button class="secondary" id="printBtn">Cetak / Simpan PDF</button></div></div>
+<div class="table-wrap"><table>
+<thead>
+<tr><th rowspan="2">No.</th><th rowspan="2">Nama Perusahaan</th><th rowspan="2">Tanggal</th><th rowspan="2">Lokasi</th><th rowspan="2">Hasil Monitoring</th><th rowspan="2">Keterangan</th><th colspan="3">LUASAN (m²)</th><th rowspan="2">Aksi</th></tr>
+<tr><th>Hasil Ukur Lapangan</th><th>Sesuai IMB/PBG</th><th>Potensi PBG</th></tr>
+</thead><tbody id="tableBody"><tr><td colspan="10" class="empty">Belum ada data monitoring. Silakan isi formulir di atas.</td></tr></tbody>
+</table></div>
+<div class="pbg-summary" aria-label="Rekapitulasi Potensi PBG">
+  <div class="pbg-summary-label">REKAPITULASI POTENSI PBG</div>
+  <div class="pbg-summary-value" id="totalPotensiPBG">0,00 m²</div>
+</div>
+<div class="note">Rumus Potensi PBG = Hasil Ukur Lapangan − Sesuai IMB/PBG. Nilai negatif tetap ditampilkan jika luas sesuai IMB/PBG lebih besar daripada hasil ukur lapangan. Data disimpan secara lokal pada browser/perangkat PC ini.</div>
+</section>
+<footer>Aplikasi Rekapan Monitoring dan Penataan Bangunan · Penyimpanan lokal perangkat</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+let records=[];
+try{records=JSON.parse(localStorage.getItem('rekapanMonitoringPBG')||'[]')}catch(e){records=[]}
+const save=()=>localStorage.setItem('rekapanMonitoringPBG',JSON.stringify(records));
+function calc(){const v=(+$('ukurInput').value||0)-(+ $('imbInput').value||0);$('potensiInput').value=fmt(v)}
+$('ukurInput').addEventListener('input',calc);$('imbInput').addEventListener('input',calc);
+function resetForm(){$('dataForm').reset();$('editId').value='';$('ukurInput').value='0';$('imbInput').value='0';calc();$('formTitle').textContent='Input Data Monitoring';$('saveBtn').textContent='Simpan Data'}
+$('resetBtn').onclick=resetForm;
+$('dataForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=$('editId').value||String(Date.now());
+ const row={id,nama:$('nama').value.trim(),tanggal:$('tanggal').value,lokasi:$('lokasi').value.trim(),hasil:$('hasil').value,keterangan:$('keterangan').value.trim(),ukur:+$('ukurInput').value||0,imb:+$('imbInput').value||0};
+ const i=records.findIndex(x=>x.id===id);if(i>=0)records[i]=row;else records.push(row);
+ save();render();resetForm();
+});
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=$('search').value.toLowerCase();
+ const shown=records.filter(r=>[r.nama,r.tanggal,r.lokasi,r.hasil,r.keterangan].join(' ').toLowerCase().includes(q));
+ $('tableBody').innerHTML=shown.length?shown.map((r,i)=>`<tr><td>${i+1}</td><td class="left">${esc(r.nama)}</td><td>${esc(r.tanggal||'-')}</td><td class="left">${esc(r.lokasi||'-')}</td><td>${esc(r.hasil||'-')}</td><td class="left">${esc(r.keterangan||'-')}</td><td class="num">${fmt(r.ukur)}</td><td class="num">${fmt(r.imb)}</td><td class="num"><b>${fmt(r.ukur-r.imb)}</b></td><td class="actions-cell"><button class="small-btn secondary" onclick="editRow('${r.id}')">Edit</button><button class="small-btn danger" onclick="deleteRow('${r.id}')">Hapus</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">${records.length?'Data tidak ditemukan.':'Belum ada data monitoring. Silakan isi formulir di atas.'}</td></tr>`;
+ $('total').textContent=records.length;
+ $('ukur').textContent=fmt(records.reduce((s,r)=>s+r.ukur,0))+' m²';
+ $('imb').textContent=fmt(records.reduce((s,r)=>s+r.imb,0))+' m²';
+ $('potensi').textContent=fmt(records.reduce((s,r)=>s+r.ukur-r.imb,0))+' m²';
+ $('totalPotensiPBG').textContent=fmt(records.reduce((s,r)=>s+r.ukur-r.imb,0))+' m²';
+ $('countLabel').textContent=shown.length+' DATA DITAMPILKAN';
+}
+window.editRow=id=>{const r=records.find(x=>x.id===id);if(!r)return;$('editId').value=r.id;$('nama').value=r.nama;$('tanggal').value=r.tanggal;$('lokasi').value=r.lokasi;$('hasil').value=r.hasil;$('keterangan').value=r.keterangan;$('ukurInput').value=r.ukur;$('imbInput').value=r.imb;calc();$('formTitle').textContent='Edit Data Monitoring';$('saveBtn').textContent='Simpan Perubahan';window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteRow=id=>{const r=records.find(x=>x.id===id);if(r&&confirm('Hapus data '+r.nama+'?')){records=records.filter(x=>x.id!==id);save();render();if($('editId').value===id)resetForm()}};
+$('search').addEventListener('input',render);
+$('printBtn').onclick=()=>window.print();
+$('csvBtn').onclick=()=>{
+ const rows=[['No.','Nama Perusahaan','Tanggal','Lokasi','Hasil Monitoring','Keterangan','Hasil Ukur Lapangan (m2)','Sesuai IMB/PBG (m2)','Potensi PBG (m2)'],...records.map((r,i)=>[i+1,r.nama,r.tanggal,r.lokasi,r.hasil,r.keterangan,r.ukur,r.imb,r.ukur-r.imb])];
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='Rekapan_Monitoring_Potensi_PBG.csv';a.click();URL.revokeObjectURL(a.href);
+};
+render();calc();
+</script>
+</body></html>

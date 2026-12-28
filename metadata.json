@@ -1,0 +1,6 @@
+{
+  "name": "Rekapan PBG",
+  "description": "Aplikasi Rekapan Monitoring dan Penataan Bangunan Potensi PBG UPTD Wilayah II",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
